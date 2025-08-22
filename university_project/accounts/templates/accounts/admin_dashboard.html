@@ -1,0 +1,25 @@
+{% extends "accounts/base.html" %}
+{% block title %}Admin Panel{% endblock %}
+{% block navbar_links %}
+    <li><a href="#" class="text-white hover:underline">Generate / Alter Timetable</a></li>
+    <li><a href="#" class="text-white hover:underline">Manage Users</a></li>
+    <li><a href="#" class="text-white hover:underline">Manage Master Data</a></li>
+    <li><a href="#" class="text-white hover:underline">View System Wide Reports</a></li>
+    <li><a href="#" class="text-white hover:underline">Configure System Settings</a></li>
+{% endblock %}
+{% block navbar_user %}
+    <span class="text-white px-3">Hello, {{ user.username }}</span>
+{% endblock %}
+{% block content %}
+    <div class="bg-white p-8 rounded shadow-md">
+        <h1 class="text-3xl font-bold mb-4 text-blue-700">Welcome to the Admin Panel, {{ user.username }}!</h1>
+        <p class="mb-6 text-gray-700">This is where you will manage the system.</p>
+        <ul class="list-disc pl-6 space-y-2 text-gray-800">
+            <li>Generate / Alter Timetable</li>
+            <li>Manage Users</li>
+            <li>Manage Master Data</li>
+            <li>View System Wide Reports</li>
+            <li>Configure System Settings</li>
+        </ul>
+    </div>
+{% endblock %}

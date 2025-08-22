@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Register{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-blue-600 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-white font-bold text-xl">SynchroLearn/a>
+            <div>
+                <ul class="flex space-x-4">
+                    {% block navbar_links %}
+                    <li><a href="{% url 'login' %}" class="text-white hover:underline">Login</a></li>
+                    <li><a href="{% url 'register' %}" class="text-white hover:underline">Register</a></li>
+                    {% endblock %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Register Form -->
+    {% block content %}
+    <div class="flex justify-center items-center mt-12">
+        <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-6 text-center text-blue-700">Register</h2>
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                {{ register_form.as_p }}
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-semibold">Register</button>
+            </form>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

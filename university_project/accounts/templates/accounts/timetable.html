@@ -1,0 +1,46 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Timetable{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Generated Timetable</h2>
+
+    <div class="mb-3">
+        <a href="{% url 'generate_timetable' %}" class="btn btn-primary">Generate New Timetable</a>
+    </div>
+
+    {% if timetable %}
+        <div class="alert alert-success">
+            <strong>Best solution found with fitness: {{ fitness }}</strong>
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Course</th>
+                    <th>Group</th>
+                    <th>Teacher</th>
+                    <th>Room</th>
+                    <th>Timeslot</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in timetable %}
+                    <tr>
+                        <td>{{ item.course }}</td>
+                        <td>{{ item.group }}</td>
+                        <td>{{ item.teacher }}</td>
+                        <td>{{ item.room }}</td>
+                        <td>{{ item.timeslot }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info">
+            Click the "Generate New Timetable" button to create a timetable.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

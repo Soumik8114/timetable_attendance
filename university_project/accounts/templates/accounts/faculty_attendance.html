@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html data-theme="light">
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.11.1/dist/full.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?display=swap&family=Lexend:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900" rel="stylesheet" />
+  <title>SynchroLearn</title>
+  <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="flex flex-col min-h-screen" style="background: oklch(92.8% 0.006 264.531);">
+  <div class="flex flex-col h-full">
+    <!-- Updated Navbar -->
+    <header class="navbar bg-base-100 border-b border-base-300 px-4 md:px-10">
+      <div class="navbar-start">
+        <a href="/" class="flex items-center gap-4">
+          <svg viewBox="0 0 48 48" fill="currentColor" class="w-6 h-6">
+            <path d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" />
+          </svg>
+          <span class="text-xl font-bold text-base-content">SynchroLearn</span>
+        </a>
+      </div>
+      <div class="navbar-center hidden md:flex">
+        <ul class="menu menu-horizontal px-1">
+          <li><a href="/accounts/dashboard/faculty/">Dashboard</a></li>
+          <li><a href="/accounts/classes/">Classes</a></li>
+          <li><a href="/accounts/reports/">Reports</a></li>
+          <li><a href="/accounts/settings/">Settings</a></li>
+        </ul>
+      </div>
+      <div class="navbar-end flex items-center">
+        <div class="avatar">
+          <div class="w-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXKgKBioD9uabr6ONS1nK7FOWgQZ5idDon7y9GPKNMs4PnrSM-V_AsQFAuEiax_etCSs3qIXHzl3FZmVdQnd4RYp1WYo60bLw59IcYACA20Cy4OamyvP-5e-Zdlcn7sabW4DM3moJS7Z6WQscuYQBOnVb0LH4qBbxQbj8KnZZlb2vzqQ8CTMcKT8vJ9llEqBha09vUDlOQwwAdaDCQmo_U2Lv7tG1587pfU9oGLMMmzJgptopUzmwxws4PXuOFHno_pSmRLNBXCSE" />
+          </div>
+        </div>
+        <!-- Hamburger for mobile -->
+        <button id="mobile-menu-btn" class="btn btn-ghost btn-circle md:hidden ml-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <!-- Mobile menu sidebar -->
+    <div id="mobile-menu" class="md:hidden fixed top-0 left-0 h-full w-[60vw] bg-base-100 shadow z-50 transform -translate-x-full transition-transform duration-300">
+      <div class="flex flex-col items-start gap-4 p-4 pt-16">
+        <a class="text-base-content hover:text-primary w-full" href="/accounts/dashboard/faculty/">Dashboard</a>
+        <a class="text-base-content hover:text-primary w-full" href="/accounts/classes/">Classes</a>
+        <a class="text-base-content hover:text-primary w-full" href="/accounts/reports/">Reports</a>
+        <a class="text-base-content hover:text-primary w-full" href="/accounts/settings/">Settings</a>
+        <div class="avatar">
+          <div class="w-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXKgKBioD9uabr6ONS1nK7FOWgQZ5idDon7y9GPKNMs4PnrSM-V_AsQFAuEiax_etCSs3qIXHzl3FZmVdQnd4RYp1WYo60bLw59IcYACA20Cy4OamyvP-5e-Zdlcn7sabW4DM3moJS7Z6WQscuYQBOnVb0LH4qBbxQbj8KnZZlb2vzqQ8CTMcKT8vJ9llEqBha09vUDlOQwwAdaDCQmo_U2Lv7tG1587pfU9oGLMMmzJgptopUzmwxws4PXuOFHno_pSmRLNBXCSE" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Responsive main content -->
+    <div class="flex flex-1 flex-col md:flex-row p-2 md:p-6 gap-2 md:gap-6">
+      <!-- Filters sidebar: hidden on mobile, visible on desktop -->
+      <div class="hidden md:block w-full md:w-80 mb-4 md:mb-0">
+        <h2 class="text-xl md:text-2xl font-bold text-base-content mb-2 md:mb-4">Filters</h2>
+        <div class="card bg-base-100 p-2 md:p-4 shadow">
+          <select class="select select-bordered w-full mb-2 md:mb-4">
+            <option value="one">Option 1</option>
+            <option value="two">Option 2</option>
+            <option value="three">Option 3</option>
+          </select>
+          <div class="grid grid-cols-7 gap-1 mb-2 md:mb-4">
+            <p class="text-xs md:text-sm font-bold text-center">S</p>
+            <p class="text-xs md:text-sm font-bold text-center">M</p>
+            <p class="text-xs md:text-sm font-bold text-center">T</p>
+            <p class="text-xs md:text-sm font-bold text-center">W</p>
+            <p class="text-xs md:text-sm font-bold text-center">T</p>
+            <p class="text-xs md:text-sm font-bold text-center">F</p>
+            <p class="text-xs md:text-sm font-bold text-center">S</p>
+            <button class="btn btn-sm col-start-4">1</button>
+            <button class="btn btn-sm">2</button>
+            <button class="btn btn-sm">3</button>
+            <button class="btn btn-sm">4</button>
+            <button class="btn btn-sm btn-primary">5</button>
+            <button class="btn btn-sm">6</button>
+            <button class="btn btn-sm">7</button>
+            <button class="btn btn-sm">8</button>
+            <button class="btn btn-sm">9</button>
+            <button class="btn btn-sm">10</button>
+            <button class="btn btn-sm">11</button>
+            <button class="btn btn-sm">12</button>
+            <button class="btn btn-sm">13</button>
+            <button class="btn btn-sm">14</button>
+            <button class="btn btn-sm">15</button>
+            <button class="btn btn-sm">16</button>
+            <button class="btn btn-sm">17</button>
+            <button class="btn btn-sm">18</button>
+            <button class="btn btn-sm">19</button>
+            <button class="btn btn-sm">20</button>
+            <button class="btn btn-sm">21</button>
+            <button class="btn btn-sm">22</button>
+            <button class="btn btn-sm">23</button>
+            <button class="btn btn-sm">24</button>
+            <button class="btn btn-sm">25</button>
+            <button class="btn btn-sm">26</button>
+            <button class="btn btn-sm">27</button>
+            <button class="btn btn-sm">28</button>
+            <button class="btn btn-sm">29</button>
+            <button class="btn btn-sm btn-primary">30</button>
+          </div>
+          <button class="btn btn-primary w-full">Apply Filters</button>
+        </div>
+      </div>
+      <!-- Filters button for mobile -->
+      <div class="md:hidden w-full mb-4">
+        <button id="show-filters-btn" class="btn btn-primary w-full mb-2">Show Filters</button>
+        <div id="mobile-filters" class="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50 hidden">
+          <div class="card bg-base-100 p-4 shadow w-11/12 max-w-sm relative">
+            <button id="close-filters-btn" class="btn btn-sm btn-circle absolute top-2 right-2">✕</button>
+            <h2 class="text-xl font-bold text-base-content mb-4">Filters</h2>
+            <select class="select select-bordered w-full mb-4">
+              <option value="one">Option 1</option>
+              <option value="two">Option 2</option>
+              <option value="three">Option 3</option>
+            </select>
+            <div class="grid grid-cols-7 gap-1 mb-4">
+              <p class="text-xs font-bold text-center">S</p>
+              <p class="text-xs font-bold text-center">M</p>
+              <p class="text-xs font-bold text-center">T</p>
+              <p class="text-xs font-bold text-center">W</p>
+              <p class="text-xs font-bold text-center">T</p>
+              <p class="text-xs font-bold text-center">F</p>
+              <p class="text-xs font-bold text-center">S</p>
+              <button class="btn btn-sm col-start-4">1</button>
+              <button class="btn btn-sm">2</button>
+              <button class="btn btn-sm">3</button>
+              <button class="btn btn-sm">4</button>
+              <button class="btn btn-sm btn-primary">5</button>
+              <button class="btn btn-sm">6</button>
+              <button class="btn btn-sm">7</button>
+              <button class="btn btn-sm">8</button>
+              <button class="btn btn-sm">9</button>
+              <button class="btn btn-sm">10</button>
+              <button class="btn btn-sm">11</button>
+              <button class="btn btn-sm">12</button>
+              <button class="btn btn-sm">13</button>
+              <button class="btn btn-sm">14</button>
+              <button class="btn btn-sm">15</button>
+              <button class="btn btn-sm">16</button>
+              <button class="btn btn-sm">17</button>
+              <button class="btn btn-sm">18</button>
+              <button class="btn btn-sm">19</button>
+              <button class="btn btn-sm">20</button>
+              <button class="btn btn-sm">21</button>
+              <button class="btn btn-sm">22</button>
+              <button class="btn btn-sm">23</button>
+              <button class="btn btn-sm">24</button>
+              <button class="btn btn-sm">25</button>
+              <button class="btn btn-sm">26</button>
+              <button class="btn btn-sm">27</button>
+              <button class="btn btn-sm">28</button>
+              <button class="btn btn-sm">29</button>
+              <button class="btn btn-sm btn-primary">30</button>
+            </div>
+            <button class="btn btn-primary w-full">Apply Filters</button>
+          </div>
+        </div>
+      </div>
+      <!-- Main content: flex-1, full width on mobile -->
+      <div class="flex-1 w-full">
+        <div class="mb-4 md:mb-6">
+          <h2 class="text-2xl md:text-3xl font-bold text-base-content">Attendance Records</h2>
+          <p class="text-xs md:text-sm text-success">View and manage attendance for your classes.</p>
+        </div>
+        <h3 class="text-lg md:text-xl font-bold text-base-content mb-2 md:mb-4">Summary</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 mb-4 md:mb-6">
+          <div class="card bg-base-100 p-2 md:p-4 shadow">
+            <p class="text-sm md:text-base font-medium">Total Classes</p>
+            <p class="text-xl md:text-2xl font-bold">12</p>
+          </div>
+          <div class="card bg-base-100 p-2 md:p-4 shadow">
+            <p class="text-sm md:text-base font-medium">Average Attendance</p>
+            <p class="text-xl md:text-2xl font-bold">85%</p>
+          </div>
+          <div class="card bg-base-100 p-2 md:p-4 shadow">
+            <p class="text-sm md:text-base font-medium">Students Present</p>
+            <p class="text-xl md:text-2xl font-bold">250</p>
+          </div>
+        </div>
+        <h3 class="text-lg md:text-xl font-bold text-base-content mb-2 md:mb-4">Attendance Details</h3>
+        <div class="overflow-x-auto">
+          <table class="table w-full text-xs md:text-base">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Student ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Liam Harper</td>
+                <td>12345</td>
+                <td>2024-10-26</td>
+                <td><button class="btn btn-xs md:btn-sm">Present</button></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>Olivia Bennett</td>
+                <td>67890</td>
+                <td>2024-10-26</td>
+                <td><button class="btn btn-xs md:btn-sm">Absent</button></td>
+                <td>Illness</td>
+              </tr>
+              <tr>
+                <td>Noah Carter</td>
+                <td>11223</td>
+                <td>2024-10-26</td>
+                <td><button class="btn btn-xs md:btn-sm">Late</button></td>
+                <td>Traffic delay</td>
+              </tr>
+              <tr>
+                <td>Emma Davis</td>
+                <td>33445</td>
+                <td>2024-10-26</td>
+                <td><button class="btn btn-xs md:btn-sm">Present</button></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>Ethan Foster</td>
+                <td>55667</td>
+                <td>2024-10-26</td>
+                <td><button class="btn btn-xs md:btn-sm">Absent</button></td>
+                <td>Family emergency</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Responsive navbar JS -->
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    // Show/hide sidebar on hamburger click
+    btn && btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.classList.toggle('-translate-x-full');
+    });
+    // Hide sidebar when clicking outside
+    document.addEventListener('click', (e) => {
+      if (
+        menu &&
+        !menu.classList.contains('-translate-x-full') &&
+        !menu.contains(e.target) &&
+        !(btn.contains(e.target))
+      ) {
+        menu.classList.add('-translate-x-full');
+      }
+    });
+    // Prevent sidebar from closing when clicking inside
+    menu && menu.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+    // Mobile filters modal logic
+    const showFiltersBtn = document.getElementById('show-filters-btn');
+    const mobileFilters = document.getElementById('mobile-filters');
+    const closeFiltersBtn = document.getElementById('close-filters-btn');
+    showFiltersBtn && showFiltersBtn.addEventListener('click', () => {
+      mobileFilters.classList.remove('hidden');
+    });
+    closeFiltersBtn && closeFiltersBtn.addEventListener('click', () => {
+      mobileFilters.classList.add('hidden');
+    });
+    // Hide modal when clicking outside the card
+    mobileFilters && mobileFilters.addEventListener('click', (e) => {
+      if (e.target === mobileFilters) {
+        mobileFilters.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
