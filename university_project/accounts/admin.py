@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
 from .models import User, Feature, Teacher, Classroom, Course, Group, TimeSlot, Subject, TeacherEligibility
 
 admin.site.register(User)
@@ -10,3 +11,8 @@ admin.site.register(Group)
 admin.site.register(TimeSlot)
 admin.site.register(Subject)
 admin.site.register(TeacherEligibility)
+
+# SynchroLearn admin branding
+admin.site.site_header = "SynchroLearn admin"
+admin.site.site_title = "SynchroLearn admin"
+admin.site.index_title = "Welcome to SynchroLearn Admin Portal"

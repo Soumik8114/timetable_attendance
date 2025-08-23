@@ -196,19 +196,3 @@ def generate_timetable(request):
         })
 
     return render(request, "accounts/timetable.html", {"timetable": timetable, "fitness": solution_fitness})
-
-# @login_required
-# def manage_timetable(request):
-#     # Only allow admin/faculty to access this page
-#     if request.user.role not in [User.Role.ADMIN, User.Role.FACULTY]:
-#         return redirect('login')
-#     teachers = Teacher.objects.all()
-#     classrooms = Classroom.objects.all()
-#     subjects = Subject.objects.all()
-#     timeslots = TimeSlot.objects.all()
-#     return render(request, 'scheduler/manage_timetable.html', {
-#         'teachers': teachers,
-#         'classrooms': classrooms,
-#         'subjects': subjects,
-#         'timeslots': timeslots,
-#     })

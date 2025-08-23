@@ -17,6 +17,8 @@ class User(AbstractUser):
     def save(self, *args, **kwargs):
         if not self.pk and not self.role:
             self.role = self.base_role
+        if self.password and not self.password.startswith(('pbkdf2_sha256$', 'bcrypt$', 'argon2')):
+            self.set_password(self.password)
         return super().save(*args, **kwargs)
 
 class Feature(models.Model):

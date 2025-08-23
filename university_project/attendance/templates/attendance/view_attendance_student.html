@@ -1,0 +1,44 @@
+<!-- attendance/templates/attendance/view_attendance_student.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Attendance Record</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .present { color: green; }
+        .absent { color: red; }
+    </style>
+</head>
+<body>
+    <h2>My Attendance Record</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Marked By</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in attendances %}
+            <tr>
+                <td>{{ record.date }}</td>
+                <td>{{ record.subject.name }}</td>
+                <td class="{% if record.status == 'PRESENT' %}present{% else %}absent{% endif %}">
+                    {{ record.get_status_display }}
+                </td>
+                <td>{{ record.faculty.first_name }} {{ record.faculty.last_name }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No attendance records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="{% url 'student_dashboard' %}">Back to Dashboard</a></p>
+</body>
+</html>

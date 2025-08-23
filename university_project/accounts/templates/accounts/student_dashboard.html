@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>{% block title %}Student Portal{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gray-100 min-h-screen">
     <!-- Navbar -->
     <nav class="bg-blue-600 p-4">
@@ -11,16 +13,16 @@
             <a href="#" class="text-white font-bold text-xl">SynchroLearn</a>
             <ul class="flex space-x-4">
                 {% block navbar_links %}
-                    <li><a href="{% url 'timetable' %}" class="text-white hover:underline">View Time Table</a></li>
-                    <li><a href="#" class="text-white hover:underline">Check Attendance Record</a></li>
-                    <li><a href="#" class="text-white hover:underline">View Attendance</a></li>
-                    <li><a href="#" class="text-white hover:underline">Manage Profile</a></li>
-                    <li><a href="#" class="text-white hover:underline">Mark Attendance</a></li>
+                <li><a href="{% url 'timetable' %}" class="text-white hover:underline">View Time Table</a></li>
+                <li><a href="{% url 'view_attendance_student' %}">Check Attendance Record</a></li>
+                <li><a href="#" class="text-white hover:underline">View Attendance</a></li>
+                <li><a href="#" class="text-white hover:underline">Manage Profile</a></li>
+                <li><a href="#" class="text-white hover:underline">Mark Attendance</a></li>
                 {% endblock %}
             </ul>
             <div>
                 {% block navbar_user %}
-                    <span class="text-white px-3">Hello, {{ user.username }}</span>
+                <span class="text-white px-3">Hello, {{ user.username }}</span>
                 {% endblock %}
                 <a href="{% url 'logout' %}" class="text-white px-3 py-2 rounded hover:bg-blue-700">Logout</a>
             </div>
@@ -29,11 +31,12 @@
     <!-- Dashboard -->
     <div class="container mx-auto mt-12">
         {% block content %}
-            <div class="bg-white p-8 rounded shadow-md">
-                <h1 class="text-3xl font-bold mb-4 text-blue-700">Welcome to the Student Portal, {{ user.username }}!</h1>
-                <p class="mb-6 text-gray-700">Here you can view your schedule and records.</p>
-            </div>
+        <div class="bg-white p-8 rounded shadow-md">
+            <h1 class="text-3xl font-bold mb-4 text-blue-700">Welcome to the Student Portal, {{ user.username }}!</h1>
+            <p class="mb-6 text-gray-700">Here you can view your schedule and records.</p>
+        </div>
         {% endblock %}
     </div>
 </body>
+
 </html>
