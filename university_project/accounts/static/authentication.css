@@ -1,0 +1,237 @@
+/* ===================== Theme Variables ===================== */
+:root {
+    --bg-color: #f5f5f5;
+    --text-color: #222;
+    --card-bg: white;
+}
+
+body.dark-theme {
+    --bg-color: #1e293b;
+    --text-color: #f1f5f9;
+    --card-bg: #334155;
+}
+
+/* ===================== Global Styles ===================== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.4s ease;
+}
+
+/* ===================== Navbar ===================== */
+nav {
+    background-color: #2563eb;
+    padding: 1rem;
+    transition: background-color 0.4s ease;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    width: 100%;
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 1.25rem;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+.nav-links a:hover {
+    color: red;
+}
+
+/* Toggle Button */
+.theme-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: white;
+    transition: color 0.4s ease;
+}
+
+/* ===================== Login / Register Form ===================== */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.form-box {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.form-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #2563eb;
+    transition: color 0.4s ease;
+}
+
+form p {
+    margin-bottom: 1rem;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #2563eb;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.btn-primary:hover {
+    background-color: #1e40af;
+}
+
+.form-footer {
+    margin-top: 1rem;
+    text-align: center;
+    color: #666;
+    transition: color 0.4s ease;
+}
+
+.form-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===================== Dashboard Layout ===================== */
+.dashboard-body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 240px;
+    background-color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.sidebar-header h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+    transition: color 0.4s ease;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-btn {
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: background 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
+    color: #d1d5db;
+}
+
+.nav-btn:hover {
+    background-color: #374151;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+}
+
+.nav-btn.active {
+    background-color: #2563eb;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Main content area */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ===================== Header ===================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    border-bottom: 1px solid #374151;
+    background-color: #1f2937;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.welcome h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #f9fafb;
+    transition: color 0.4s ease;
+}
+
+.welcome p {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #9ca3af;
+    transition: color 0.4s ease;
+}
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}

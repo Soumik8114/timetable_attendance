@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SynchroLearn{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'authentication.css' %}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="container navbar">
+            <a href="#" class="brand">SynchroLearn</a>
+            <ul class="nav-links">
+                {% block navbar_links %}
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'register' %}">Register</a></li>
+                {% endblock %}
+                <li>
+                    <button id="theme-toggle" class="theme-btn">🌙</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Theme Toggle Script -->
+    <script>
+        const btn = document.getElementById("theme-toggle");
+        const body = document.body;
+
+        // Load preference
+        if (localStorage.getItem("theme") === "dark") {
+            body.classList.add("dark-theme");
+            btn.textContent = "☀️";
+        }
+
+        btn.addEventListener("click", () => {
+            body.classList.toggle("dark-theme");
+            if (body.classList.contains("dark-theme")) {
+                btn.textContent = "☀️";
+                localStorage.setItem("theme", "dark");
+            } else {
+                btn.textContent = "🌙";
+                localStorage.setItem("theme", "light");
+            }
+        });
+    </script>
+</body>
+</html>
